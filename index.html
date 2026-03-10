@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ngôi Nhà Của Tinh Bột &amp; Cellulose</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Quicksand', sans-serif; }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(139, 92, 246, 0.6); }
+    }
+    
+    @keyframes confetti {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+    }
+    
+    @keyframes bounce-in {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    
+    @keyframes dance {
+      0%, 100% { transform: rotate(-5deg) scale(1); }
+      50% { transform: rotate(5deg) scale(1.1); }
+    }
+    
+    .float-animation { animation: float 3s ease-in-out infinite; }
+    .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+    .confetti { animation: confetti 1s ease-out forwards; }
+    .bounce-in { animation: bounce-in 0.5s ease-out forwards; }
+    .shake { animation: shake 0.5s ease-in-out; }
+    .dance { animation: dance 0.5s ease-in-out infinite; }
+    
+    .room-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    .option-btn {
+      transition: all 0.3s ease;
+    }
+    
+    .option-btn:hover {
+      transform: translateY(-2px);
+    }
+    
+    .progress-bar {
+      background: linear-gradient(90deg, #8B5CF6 0%, #EC4899 100%);
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full bg-gradient-to-br from-purple-900 via-indigo-900 to-blue-900 text-white overflow-auto">
+  <div id="app" class="min-h-full w-full"><!-- Welcome Screen -->
+   <div id="welcome-screen" class="min-h-full flex flex-col items-center justify-center p-6">
+    <div class="text-center max-w-2xl mx-auto">
+     <div class="mb-8 float-animation">
+      <div class="text-8xl mb-4">
+       🏠
+      </div>
+      <h1 id="main-title" class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-yellow-300 via-pink-300 to-purple-300 bg-clip-text text-transparent mb-2">Ngôi Nhà Của Tinh Bột &amp; Cellulose</h1>
+     </div>
+     <div class="flex justify-center gap-8 mb-8">
+      <div class="text-center float-animation" style="animation-delay: 0.2s;">
+       <div class="text-6xl mb-2">
+        👩‍🔬
+       </div>
+       <p class="text-sm text-purple-200">Cô Tinh Bột</p>
+       <p class="text-xs text-purple-300">🍞 Bánh mì</p>
+      </div>
+      <div class="text-center float-animation" style="animation-delay: 0.4s;">
+       <div class="text-6xl mb-2">
+        👨‍🔬
+       </div>
+       <p class="text-sm text-purple-200">Chú Cellulose</p>
+       <p class="text-xs text-purple-300">🧵 Sợi bông</p>
+      </div>
+     </div>
+     <p id="welcome-text" class="text-lg text-purple-200 mb-8 leading-relaxed">Chào mừng đến với ngôi nhà của Tinh bột và Cellulose! Hãy khám phá từng phòng, trả lời đúng để tích điểm và so kè với các nhóm khác!</p>
+     <div class="room-card rounded-2xl p-6 mb-6">
+      <div class="space-y-4">
+       <div><label class="block text-left text-purple-200 mb-2 font-medium">Tên nhóm</label> <input type="text" id="team-input" placeholder="Ví dụ: Nhóm Carbon" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-purple-300 focus:outline-none focus:ring-2 focus:ring-purple-400">
+       </div>
+       <div><label class="block text-left text-purple-200 mb-2 font-medium">Lớp</label> <input type="text" id="class-input" placeholder="Ví dụ: 12A1" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-purple-300 focus:outline-none focus:ring-2 focus:ring-purple-400">
+       </div>
+      </div>
+     </div><button id="start-btn" onclick="startGame()" class="px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl font-bold text-xl hover:from-purple-600 hover:to-pink-600 transition-all pulse-glow"> <i data-lucide="play" class="inline w-6 h-6 mr-2"></i> Bắt Đầu Khám Phá </button>
+    </div>
+   </div><!-- Game Screen -->
+   <div id="game-screen" class="hidden min-h-full flex flex-col p-4"><!-- Header -->
+    <div class="flex justify-between items-center mb-4 room-card rounded-xl p-3">
+     <div class="flex items-center gap-3"><span class="text-2xl">🏠</span>
+      <div>
+       <p id="team-display" class="font-bold text-purple-200"></p>
+       <p id="room-display" class="text-sm text-purple-300"></p>
+      </div>
+     </div>
+     <div class="flex items-center gap-4">
+      <div class="text-center">
+       <p class="text-xs text-purple-300">Điểm</p>
+       <p id="score-display" class="font-bold text-xl text-yellow-300">0</p>
+      </div>
+      <div class="text-center">
+       <p class="text-xs text-purple-300">Thời gian</p>
+       <p id="timer-display" class="font-bold text-xl text-green-300">00:00</p>
+      </div>
+     </div>
+    </div><!-- Progress -->
+    <div class="mb-4">
+     <div class="flex justify-between text-sm text-purple-300 mb-1"><span>Tiến độ</span> <span id="progress-text">0/12</span>
+     </div>
+     <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+      <div id="progress-fill" class="h-full progress-bar transition-all duration-500" style="width: 0%"></div>
+     </div>
+    </div><!-- Room Navigation -->
+    <div class="flex justify-center gap-2 mb-4"><button onclick="goToRoom(0)" class="room-nav px-3 py-1 rounded-lg text-sm transition-all" data-room="0"> 🧬 Cấu tạo </button> <button onclick="goToRoom(1)" class="room-nav px-3 py-1 rounded-lg text-sm transition-all" data-room="1"> 🔬 Vật lí </button> <button onclick="goToRoom(2)" class="room-nav px-3 py-1 rounded-lg text-sm transition-all" data-room="2"> ⚗️ Hóa học </button> <button onclick="goToRoom(3)" class="room-nav px-3 py-1 rounded-lg text-sm transition-all" data-room="3"> 🛠️ Ứng dụng </button>
+    </div><!-- Question Area -->
+    <div class="flex-1 flex flex-col">
+     <div id="question-container" class="room-card rounded-2xl p-6 flex-1">
+      <div class="flex items-center gap-3 mb-4"><span id="question-icon" class="text-4xl">🧬</span>
+       <div>
+        <h2 id="room-title" class="text-xl font-bold text-purple-200"></h2>
+        <p id="question-number" class="text-sm text-purple-400"></p>
+       </div>
+      </div>
+      <div id="question-image" class="text-center mb-4 text-5xl"></div>
+      <p id="question-text" class="text-lg mb-6 leading-relaxed"></p>
+      <div id="options-container" class="space-y-3"></div>
+      <div id="feedback-container" class="hidden mt-4 p-4 rounded-xl text-center">
+       <p id="feedback-text" class="font-bold text-lg"></p>
+       <p id="feedback-detail" class="text-sm mt-1"></p>
+      </div>
+     </div>
+     <div class="flex justify-between mt-4"><button id="prev-btn" onclick="prevQuestion()" class="px-4 py-2 bg-white/10 rounded-lg hover:bg-white/20 transition-all disabled:opacity-50" disabled> <i data-lucide="arrow-left" class="inline w-5 h-5 mr-1"></i> Trước </button> <button id="next-btn" onclick="nextQuestion()" class="px-4 py-2 bg-purple-500 rounded-lg hover:bg-purple-600 transition-all hidden"> Tiếp <i data-lucide="arrow-right" class="inline w-5 h-5 ml-1"></i> </button>
+     </div>
+    </div>
+   </div><!-- Result Screen -->
+   <div id="result-screen" class="hidden min-h-full flex flex-col items-center justify-center p-6">
+    <div class="text-center max-w-2xl mx-auto">
+     <div class="text-8xl mb-4 dance">
+      🎉
+     </div>
+     <h1 class="text-4xl font-bold mb-2 bg-gradient-to-r from-yellow-300 to-pink-300 bg-clip-text text-transparent">Chúc Mừng!</h1>
+     <p class="text-purple-200 mb-6">Bạn đã khám phá xong ngôi nhà của carbohydrate!</p>
+     <div class="room-card rounded-2xl p-6 mb-6">
+      <div class="grid grid-cols-2 gap-4 mb-4">
+       <div class="text-center p-4 bg-white/5 rounded-xl">
+        <p class="text-purple-300 text-sm">Nhóm</p>
+        <p id="result-team" class="font-bold text-xl text-white"></p>
+       </div>
+       <div class="text-center p-4 bg-white/5 rounded-xl">
+        <p class="text-purple-300 text-sm">Lớp</p>
+        <p id="result-class" class="font-bold text-xl text-white"></p>
+       </div>
+       <div class="text-center p-4 bg-yellow-500/20 rounded-xl">
+        <p class="text-yellow-300 text-sm">Tổng điểm</p>
+        <p id="result-score" class="font-bold text-3xl text-yellow-300"></p>
+       </div>
+       <div class="text-center p-4 bg-green-500/20 rounded-xl">
+        <p class="text-green-300 text-sm">Thời gian</p>
+        <p id="result-time" class="font-bold text-3xl text-green-300"></p>
+       </div>
+      </div>
+      <p class="text-purple-200 text-sm leading-relaxed p-4 bg-white/5 rounded-xl">💡 <strong>Kiến thức quan trọng:</strong> Tinh bột &amp; cellulose cùng tạo từ glucose nhưng khác nhau về liên kết &amp; tính chất!</p>
+     </div><!-- Leaderboard -->
+     <div class="room-card rounded-2xl p-6 mb-6">
+      <h3 class="text-xl font-bold mb-4 flex items-center justify-center gap-2"><span>🏆</span> Bảng Xếp Hạng</h3>
+      <div id="leaderboard" class="space-y-2 max-h-60 overflow-y-auto">
+       <p class="text-purple-300 text-sm">Đang tải...</p>
+      </div>
+     </div><button onclick="restartGame()" class="px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl font-bold text-xl hover:from-purple-600 hover:to-pink-600 transition-all"> <i data-lucide="refresh-cw" class="inline w-6 h-6 mr-2"></i> Chơi Lại </button>
+    </div>
+   </div>
+  </div>
+  <script>
+    // Game State
+    let gameState = {
+      teamName: '',
+      className: '',
+      currentRoom: 0,
+      currentQuestion: 0,
+      score: 0,
+      answered: new Set(),
+      startTime: null,
+      timerInterval: null,
+      allScores: []
+    };
+    
+    // Config
+    const defaultConfig = {
+      game_title: "Ngôi Nhà Của Tinh Bột & Cellulose",
+      welcome_message: "Chào mừng đến với ngôi nhà của Tinh bột và Cellulose! Hãy khám phá từng phòng, trả lời đúng để tích điểm và so kè với các nhóm khác!"
+    };
+    
+    // Questions Data
+    const rooms = [
+      {
+        name: "Phòng 1: Cấu tạo phân tử",
+        icon: "🧬",
+        questions: [
+          {
+            text: "Tinh bột được cấu tạo từ đơn vị nào?",
+            image: "🌾",
+            options: ["α-Glucose", "β-Glucose", "Fructose", "Saccharose"],
+            correct: 0,
+            explanation: "Tinh bột được cấu tạo từ các đơn vị α-Glucose liên kết với nhau."
+          },
+          {
+            text: "Cellulose cấu tạo từ?",
+            image: "🧵",
+            options: [
+              "α-Glucose nối qua liên kết α-1,4-glycoside",
+              "β-Glucose nối qua liên kết β-1,4-glycoside",
+              "α-Glucose nối qua liên kết α-1,6-glycoside",
+              "Fructose nối qua liên kết β-1,4-glycoside"
+            ],
+            correct: 1,
+            explanation: "Cellulose được cấu tạo từ β-Glucose nối qua liên kết β-1,4-glycoside."
+          },
+          {
+            text: "Khác biệt chính giữa tinh bột và cellulose?",
+            image: "🔍",
+            options: [
+              "Công thức phân tử",
+              "Kiểu liên kết giữa các glucose",
+              "Loại monosaccharide",
+              "A & C"
+            ],
+            correct: 1,
+            explanation: "Khác biệt chính là kiểu liên kết: tinh bột có liên kết α, cellulose có liên kết β."
+          }
+        ]
+      },
+      {
+        name: "Phòng 2: Tính chất vật lí",
+        icon: "🔬",
+        questions: [
+          {
+            text: "Trạng thái tự nhiên của tinh bột là:",
+            image: "🍚",
+            options: [
+              "Dạng bột trắng, không tan trong nước lạnh",
+              "Sợi dai, khó tan",
+              "Dung dịch trong nước lạnh",
+              "Tinh thể ngọt"
+            ],
+            correct: 0,
+            explanation: "Tinh bột ở dạng bột trắng, không tan trong nước lạnh nhưng tan trong nước nóng."
+          },
+          {
+            text: "Cellulose có tính chất nào?",
+            image: "📜",
+            options: [
+              "Tan trong nước lạnh",
+              "Tan trong dung môi hữu cơ",
+              "Không tan, dai bền, dạng sợi"
+            ],
+            correct: 2,
+            explanation: "Cellulose không tan trong nước, có cấu trúc dai bền và dạng sợi."
+          },
+          {
+            text: "Khi nấu chín tinh bột sẽ?",
+            image: "🍲",
+            options: [
+              "Biến thành dung dịch trong suốt",
+              "Phồng lên tạo hồ tinh bột",
+              "Hóa rắn",
+              "Bay hơi"
+            ],
+            correct: 1,
+            explanation: "Tinh bột khi nấu với nước sẽ phồng lên và tạo thành hồ tinh bột."
+          }
+        ]
+      },
+      {
+        name: "Phòng 3: Tính chất hóa học",
+        icon: "⚗️",
+        questions: [
+          {
+            text: "Tinh bột bị thủy phân tạo ra?",
+            image: "💧",
+            options: ["Glucose", "Fructose", "Saccharose", "Cellulose"],
+            correct: 0,
+            explanation: "Tinh bột thủy phân hoàn toàn tạo ra glucose."
+          },
+          {
+            text: "Cellulose tham gia phản ứng nào sau đây?",
+            image: "🧪",
+            options: [
+              "Thủy phân trong acid tạo glucose",
+              "Phản ứng tráng bạc",
+              "Lên men tạo rượu ethanol trực tiếp"
+            ],
+            correct: 0,
+            explanation: "Cellulose có thể thủy phân trong môi trường acid để tạo glucose."
+          },
+          {
+            text: "Tinh bột và cellulose đều là?",
+            image: "🔗",
+            options: [
+              "Polysaccharide",
+              "Ăn trực tiếp không cần biến đổi",
+              "Tan trong nước lạnh"
+            ],
+            correct: 0,
+            explanation: "Cả tinh bột và cellulose đều là polysaccharide - carbohydrate phức tạp."
+          }
+        ]
+      },
+      {
+        name: "Phòng 4: Ứng dụng",
+        icon: "🛠️",
+        questions: [
+          {
+            text: "Ứng dụng chính của tinh bột trong thực phẩm?",
+            image: "🍞",
+            options: ["Làm bánh, nấu cháo", "Làm giấy", "Dệt vải"],
+            correct: 0,
+            explanation: "Tinh bột được dùng phổ biến trong thực phẩm như làm bánh, nấu cháo."
+          },
+          {
+            text: "Cellulose ứng dụng phổ biến?",
+            image: "👕",
+            options: ["Nấu ăn", "Dệt vải, làm giấy"],
+            correct: 1,
+            explanation: "Cellulose được dùng để dệt vải (cotton) và sản xuất giấy."
+          },
+          {
+            text: "Tinh bột lên men tạo ra?",
+            image: "🍷",
+            options: ["Rượu ethanol", "Giấy", "Vải cotton"],
+            correct: 0,
+            explanation: "Tinh bột có thể lên men tạo ra rượu ethanol."
+          }
+        ]
+      }
+    ];
+    
+    // Initialize SDK
+    const dataHandler = {
+      onDataChanged(data) {
+        gameState.allScores = data.sort((a, b) => {
+          if (b.score !== a.score) return b.score - a.score;
+          return a.time_seconds - b.time_seconds;
+        });
+        updateLeaderboard();
+      }
+    };
+    
+    async function initSDK() {
+      if (window.dataSdk) {
+        await window.dataSdk.init(dataHandler);
+      }
+      
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (config) => {
+            const title = config.game_title || defaultConfig.game_title;
+            const welcome = config.welcome_message || defaultConfig.welcome_message;
+            
+            document.getElementById('main-title').textContent = title;
+            document.getElementById('welcome-text').textContent = welcome;
+          },
+          mapToCapabilities: (config) => ({
+            recolorables: [],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ["game_title", config.game_title || defaultConfig.game_title],
+            ["welcome_message", config.welcome_message || defaultConfig.welcome_message]
+          ])
+        });
+      }
+      
+      lucide.createIcons();
+    }
+    
+    initSDK();
+    
+    // Game Functions
+    function startGame() {
+      const teamName = document.getElementById('team-input').value.trim();
+      const className = document.getElementById('class-input').value.trim();
+      
+      if (!teamName || !className) {
+        const inputs = [document.getElementById('team-input'), document.getElementById('class-input')];
+        inputs.forEach(input => {
+          if (!input.value.trim()) {
+            input.classList.add('shake', 'border-red-400');
+            setTimeout(() => input.classList.remove('shake', 'border-red-400'), 500);
+          }
+        });
+        return;
+      }
+      
+      gameState.teamName = teamName;
+      gameState.className = className;
+      gameState.currentRoom = 0;
+      gameState.currentQuestion = 0;
+      gameState.score = 0;
+      gameState.answered = new Set();
+      gameState.startTime = Date.now();
+      
+      document.getElementById('welcome-screen').classList.add('hidden');
+      document.getElementById('game-screen').classList.remove('hidden');
+      
+      document.getElementById('team-display').textContent = `${teamName} - ${className}`;
+      
+      startTimer();
+      loadQuestion();
+      updateRoomNav();
+      lucide.createIcons();
+    }
+    
+    function startTimer() {
+      gameState.timerInterval = setInterval(() => {
+        const elapsed = Math.floor((Date.now() - gameState.startTime) / 1000);
+        const mins = Math.floor(elapsed / 60).toString().padStart(2, '0');
+        const secs = (elapsed % 60).toString().padStart(2, '0');
+        document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+      }, 1000);
+    }
+    
+    function getGlobalIndex() {
+      let index = 0;
+      for (let i = 0; i < gameState.currentRoom; i++) {
+        index += rooms[i].questions.length;
+      }
+      return index + gameState.currentQuestion;
+    }
+    
+    function loadQuestion() {
+      const room = rooms[gameState.currentRoom];
+      const question = room.questions[gameState.currentQuestion];
+      const globalIndex = getGlobalIndex();
+      
+      document.getElementById('room-display').textContent = room.name;
+      document.getElementById('room-title').textContent = room.name;
+      document.getElementById('question-icon').textContent = room.icon;
+      document.getElementById('question-number').textContent = `Câu ${gameState.currentQuestion + 1}/${room.questions.length}`;
+      document.getElementById('question-text').textContent = question.text;
+      document.getElementById('question-image').textContent = question.image;
+      
+      const totalQuestions = rooms.reduce((sum, r) => sum + r.questions.length, 0);
+      const answeredCount = gameState.answered.size;
+      document.getElementById('progress-text').textContent = `${answeredCount}/${totalQuestions}`;
+      document.getElementById('progress-fill').style.width = `${(answeredCount / totalQuestions) * 100}%`;
+      
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+      
+      const isAnswered = gameState.answered.has(globalIndex);
+      
+      question.options.forEach((option, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `option-btn w-full p-4 rounded-xl text-left transition-all ${
+          isAnswered 
+            ? idx === question.correct 
+              ? 'bg-green-500/30 border-2 border-green-400' 
+              : 'bg-white/5 opacity-50'
+            : 'bg-white/10 hover:bg-white/20 border-2 border-transparent hover:border-purple-400'
+        }`;
+        btn.innerHTML = `<span class="font-bold mr-2">${String.fromCharCode(65 + idx)}.</span> ${option}`;
+        
+        if (!isAnswered) {
+          btn.onclick = () => selectAnswer(idx);
+        }
+        btn.disabled = isAnswered;
+        
+        optionsContainer.appendChild(btn);
+      });
+      
+      document.getElementById('feedback-container').classList.add('hidden');
+      document.getElementById('next-btn').classList.toggle('hidden', !isAnswered);
+      document.getElementById('prev-btn').disabled = globalIndex === 0;
+      
+      updateRoomNav();
+    }
+    
+    function selectAnswer(idx) {
+      const room = rooms[gameState.currentRoom];
+      const question = room.questions[gameState.currentQuestion];
+      const globalIndex = getGlobalIndex();
+      const isCorrect = idx === question.correct;
+      
+      gameState.answered.add(globalIndex);
+      
+      if (isCorrect) {
+        gameState.score += 10;
+        document.getElementById('score-display').textContent = gameState.score;
+        showFeedback(true, question.explanation);
+        createConfetti();
+      } else {
+        showFeedback(false, question.explanation);
+      }
+      
+      const buttons = document.querySelectorAll('.option-btn');
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === question.correct) {
+          btn.classList.remove('bg-white/10', 'hover:bg-white/20', 'border-transparent', 'hover:border-purple-400');
+          btn.classList.add('bg-green-500/30', 'border-green-400');
+        } else if (i === idx && !isCorrect) {
+          btn.classList.remove('bg-white/10', 'hover:bg-white/20', 'border-transparent', 'hover:border-purple-400');
+          btn.classList.add('bg-red-500/30', 'border-red-400');
+        } else {
+          btn.classList.add('opacity-50');
+        }
+      });
+      
+      const totalQuestions = rooms.reduce((sum, r) => sum + r.questions.length, 0);
+      document.getElementById('progress-text').textContent = `${gameState.answered.size}/${totalQuestions}`;
+      document.getElementById('progress-fill').style.width = `${(gameState.answered.size / totalQuestions) * 100}%`;
+      
+      document.getElementById('next-btn').classList.remove('hidden');
+      
+      if (gameState.answered.size === totalQuestions) {
+        document.getElementById('next-btn').textContent = 'Xem Kết Quả 🎉';
+        document.getElementById('next-btn').onclick = showResults;
+      }
+    }
+    
+    function showFeedback(isCorrect, explanation) {
+      const container = document.getElementById('feedback-container');
+      const text = document.getElementById('feedback-text');
+      const detail = document.getElementById('feedback-detail');
+      
+      container.classList.remove('hidden', 'bg-green-500/20', 'bg-red-500/20');
+      container.classList.add(isCorrect ? 'bg-green-500/20' : 'bg-red-500/20', 'bounce-in');
+      
+      text.textContent = isCorrect ? '🎉 Tuyệt vời! +10 điểm' : '❌ Chưa đúng rồi!';
+      text.className = `font-bold text-lg ${isCorrect ? 'text-green-300' : 'text-red-300'}`;
+      detail.textContent = explanation;
+    }
+    
+    function createConfetti() {
+      const colors = ['#FFD700', '#FF6B6B', '#4ECDC4', '#A78BFA', '#F472B6'];
+      const container = document.getElementById('question-container');
+      
+      for (let i = 0; i < 20; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti absolute w-3 h-3 rounded-full';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.left = `${Math.random() * 100}%`;
+        confetti.style.top = `${Math.random() * 50}%`;
+        confetti.style.animationDelay = `${Math.random() * 0.5}s`;
+        container.appendChild(confetti);
+        
+        setTimeout(() => confetti.remove(), 1000);
+      }
+    }
+    
+    function nextQuestion() {
+      const room = rooms[gameState.currentRoom];
+      
+      if (gameState.currentQuestion < room.questions.length - 1) {
+        gameState.currentQuestion++;
+      } else if (gameState.currentRoom < rooms.length - 1) {
+        gameState.currentRoom++;
+        gameState.currentQuestion = 0;
+      }
+      
+      loadQuestion();
+    }
+    
+    function prevQuestion() {
+      if (gameState.currentQuestion > 0) {
+        gameState.currentQuestion--;
+      } else if (gameState.currentRoom > 0) {
+        gameState.currentRoom--;
+        gameState.currentQuestion = rooms[gameState.currentRoom].questions.length - 1;
+      }
+      
+      loadQuestion();
+    }
+    
+    function goToRoom(roomIndex) {
+      gameState.currentRoom = roomIndex;
+      gameState.currentQuestion = 0;
+      loadQuestion();
+    }
+    
+    function updateRoomNav() {
+      document.querySelectorAll('.room-nav').forEach((btn, idx) => {
+        btn.classList.remove('bg-purple-500', 'bg-white/10');
+        btn.classList.add(idx === gameState.currentRoom ? 'bg-purple-500' : 'bg-white/10');
+      });
+    }
+    
+    async function showResults() {
+      clearInterval(gameState.timerInterval);
+      
+      const elapsed = Math.floor((Date.now() - gameState.startTime) / 1000);
+      const mins = Math.floor(elapsed / 60).toString().padStart(2, '0');
+      const secs = (elapsed % 60).toString().padStart(2, '0');
+      
+      document.getElementById('game-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.remove('hidden');
+      
+      document.getElementById('result-team').textContent = gameState.teamName;
+      document.getElementById('result-class').textContent = gameState.className;
+      document.getElementById('result-score').textContent = gameState.score;
+      document.getElementById('result-time').textContent = `${mins}:${secs}`;
+      
+      // Save score
+      if (window.dataSdk && gameState.allScores.length < 999) {
+        const result = await window.dataSdk.create({
+          team_name: gameState.teamName,
+          class_name: gameState.className,
+          score: gameState.score,
+          time_seconds: elapsed,
+          completed_at: new Date().toISOString()
+        });
+        
+        if (!result.isOk) {
+          console.error('Failed to save score');
+        }
+      }
+      
+      lucide.createIcons();
+    }
+    
+    function updateLeaderboard() {
+      const container = document.getElementById('leaderboard');
+      
+      if (gameState.allScores.length === 0) {
+        container.innerHTML = '<p class="text-purple-300 text-sm text-center">Chưa có kết quả nào.</p>';
+        return;
+      }
+      
+      container.innerHTML = gameState.allScores.slice(0, 10).map((entry, idx) => {
+        const mins = Math.floor(entry.time_seconds / 60).toString().padStart(2, '0');
+        const secs = (entry.time_seconds % 60).toString().padStart(2, '0');
+        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}.`;
+        const isLeader = idx === 0;
+        
+        return `
+          <div class="flex items-center justify-between p-3 rounded-lg ${isLeader ? 'bg-yellow-500/20 dance' : 'bg-white/5'}">
+            <div class="flex items-center gap-3">
+              <span class="text-xl">${medal}</span>
+              <div>
+                <p class="font-bold ${isLeader ? 'text-yellow-300' : 'text-white'}">${entry.team_name}</p>
+                <p class="text-xs text-purple-300">${entry.class_name}</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="font-bold ${isLeader ? 'text-yellow-300' : 'text-purple-200'}">${entry.score} điểm</p>
+              <p class="text-xs text-purple-400">${mins}:${secs}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function restartGame() {
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('welcome-screen').classList.remove('hidden');
+      document.getElementById('team-input').value = '';
+      document.getElementById('class-input').value = '';
+      
+      gameState = {
+        teamName: '',
+        className: '',
+        currentRoom: 0,
+        currentQuestion: 0,
+        score: 0,
+        answered: new Set(),
+        startTime: null,
+        timerInterval: null,
+        allScores: gameState.allScores
+      };
+      
+      document.getElementById('next-btn').textContent = 'Tiếp';
+      document.getElementById('next-btn').innerHTML = 'Tiếp <i data-lucide="arrow-right" class="inline w-5 h-5 ml-1"></i>';
+      document.getElementById('next-btn').onclick = nextQuestion;
+      
+      lucide.createIcons();
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d9f127d043485e0',t:'MTc3MzExMTY1OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
